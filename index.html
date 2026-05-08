@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Gioco delle 7 Carte | 4 Giocatori</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-container">
+    <div class="game-header">
+      <h1>🃟 7 Carte · 4 Giocatori</h1>
+      <div class="menu-area">
+        <select id="gameMenu" class="dropdown-menu">
+          <option value="nuova">🔄 Nuova partita</option>
+          <option value="regolamento">📖 Regolamento</option>
+          <option value="statistiche">📊 Statistiche round</option>
+        </select>
+        <button id="resetGameBtn" class="btn-red">♻️ Azzera tutto</button>
+      </div>
+    </div>
+
+    <div id="chartPanel" class="chart-panel" style="display: none;">
+      <canvas id="statsChart" width="400" height="200"></canvas>
+      <button id="closeChartBtn" class="btn-small">✖ Chiudi grafico</button>
+    </div>
+
+    <div id="rulesModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>📜 Regolamento</h3>
+        <p>• 4 giocatori: <strong>Nord, Est, Sud, Ovest</strong></p>
+        <p>• Mazzo da 52 carte. <strong>7 carte</strong> per giocatore</p>
+        <p>• Gioca carta stesso <strong>seme</strong> o stesso <strong>valore</strong></p>
+        <p>• Se non hai carte valide → <strong>peschi</strong></p>
+        <p>• Obiettivo: <strong>rimanere senza carte</strong></p>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="turn-indicator" id="turnIndicator">🎲 Turno: Nord</div>
+      <div class="pile-info">
+        <div>🗑️ Scarto: <span id="discardTop">-</span></div>
+        <div>📚 Mazzo: <span id="deckCount">0</span> carte</div>
+      </div>
+      <div id="gameMessage" class="game-message">✨ Scegli una carta o pesca</div>
+    </div>
+
+    <div class="players-area">
+      <div class="player-card player-north">
+        <div class="player-name">🧙 Nord</div>
+        <div class="hand-cards" id="handNord"></div>
+        <div class="cards-count">Carte: <span id="countNord">0</span></div>
+      </div>
+
+      <div class="row-eastwest">
+        <div class="player-card player-west">
+          <div class="player-name">🌄 Ovest</div>
+          <div class="hand-cards" id="handOvest"></div>
+          <div class="cards-count">Carte: <span id="countOvest">0</span></div>
+        </div>
+
+        <div class="player-card player-south">
+          <div class="player-name">🔥 Sud (TU)</div>
+          <div class="hand-cards" id="handSud"></div>
+          <div class="cards-count">Carte: <span id="countSud">0</span></div>
+        </div>
+
+        <div class="player-card player-east">
+          <div class="player-name">🌅 Est</div>
+          <div class="hand-cards" id="handEst"></div>
+          <div class="cards-count">Carte: <span id="countEst">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button id="drawCardBtn" class="btn-action">📤 Pesca carta</button>
+      <button id="skipTurnBtn" class="btn-action" style="background:#555;">⏭️ Passa turno</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
